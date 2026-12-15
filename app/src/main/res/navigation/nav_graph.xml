@@ -1,0 +1,5 @@
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_graph" app:startDestination="@id/listFragment">
+ <fragment android:id="@+id/listFragment" android:name="com.example.webdesignguide.ArticleListFragment"/>
+ <fragment android:id="@+id/detailFragment" android:name="com.example.webdesignguide.DetailFragment"><argument android:name="articleId" app:argType="integer"/></fragment>
+ <fragment android:id="@+id/paletteFragment" android:name="com.example.webdesignguide.PaletteFragment"/>
+</navigation>

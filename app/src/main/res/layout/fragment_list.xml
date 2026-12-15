@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WebDesign Guide" android:textSize="28sp" android:textStyle="bold"/>
+ <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Пошук статей" android:inputType="text"/>
+ <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/favorites" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Тільки обране"/>
+ <com.google.android.material.button.MaterialButton android:id="@+id/palette" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Колірні палітри"/>
+ <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Статей не знайдено" android:visibility="gone"/>
+ <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+  <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"/>
+ </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>
