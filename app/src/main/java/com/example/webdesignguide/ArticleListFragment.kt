@@ -26,8 +26,17 @@ class ArticleListFragment : Fragment(R.layout.fragment_list) {
         }
         list.layoutManager = LinearLayoutManager(requireContext())
         list.adapter = adapter
-        view.findViewById<EditText>(R.id.search).doAfterTextChanged { vm.search(it.toString()) }
-        view.findViewById<SwitchMaterial>(R.id.favorites).setOnCheckedChangeListener { _, checked -> vm.onlyFavorites(checked) }
+        val search = view.findViewById<EditText>(R.id.search)
+        search.setText(vm.query)
+        search.doAfterTextChanged { vm.search(it.toString()) }
+        val favorites = view.findViewById<SwitchMaterial>(R.id.favorites)
+        favorites.isChecked = vm.favorites
+        favorites.setOnCheckedChangeListener { _, checked -> vm.onlyFavorites(checked) }
+        val filters = view.findViewById<com.google.android.material.chip.ChipGroup>(R.id.categories)
+        filters.check(when (vm.category) { "UI" -> R.id.filterUi; "UX" -> R.id.filterUx; else -> R.id.filterAll })
+        filters.setOnCheckedStateChangeListener { _, ids ->
+            vm.selectCategory(when (ids.firstOrNull()) { R.id.filterUi -> "UI"; R.id.filterUx -> "UX"; else -> "Усі" })
+        }
         view.findViewById<View>(R.id.palette).setOnClickListener { findNavController().navigate(R.id.paletteFragment) }
         refresh.setOnRefreshListener { vm.reload() }
         vm.visible.observe(viewLifecycleOwner) { adapter.submitList(it); empty.visibility = if (it.isEmpty()) View.VISIBLE else View.GONE }

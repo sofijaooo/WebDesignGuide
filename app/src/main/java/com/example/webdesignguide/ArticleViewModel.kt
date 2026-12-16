@@ -15,12 +15,17 @@ class ArticleViewModel(app: Application) : AndroidViewModel(app) {
     val visible: LiveData<List<Article>> = _visible
     val loading = MutableLiveData(false)
     val error = MutableLiveData<String?>(null)
-    private var query = ""
-    private var favorites = false
+    var query = ""
+        private set
+    var favorites = false
+        private set
+    var category = "Усі"
+        private set
     init { reload() }
+    fun selectCategory(value: String) { category = value; publish() }
     fun search(text: String) { query = text; publish() }
     fun onlyFavorites(value: Boolean) { favorites = value; publish() }
-    private fun publish() { _visible.value = ArticleRules.filter(_articles.value.orEmpty(), query, favorites) }
+    private fun publish() { _visible.value = ArticleRules.filter(_articles.value.orEmpty(), query, favorites, category) }
     fun reload() = execute(null)
     fun toggle(id: Int) = execute(id)
     private fun execute(id: Int?) {

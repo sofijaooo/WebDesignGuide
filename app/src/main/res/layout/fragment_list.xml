@@ -1,10 +1,16 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WebDesign Guide" android:textSize="28sp" android:textStyle="bold"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Практичний довідник з UI та UX" android:textSize="15sp" android:layout_marginBottom="12dp"/>
  <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Пошук статей" android:inputType="text"/>
+ <com.google.android.material.chip.ChipGroup android:id="@+id/categories" android:layout_width="match_parent" android:layout_height="wrap_content" app:singleSelection="true" app:selectionRequired="true">
+  <com.google.android.material.chip.Chip android:id="@+id/filterAll" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Усі" android:checkable="true"/>
+  <com.google.android.material.chip.Chip android:id="@+id/filterUi" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UI" android:checkable="true"/>
+  <com.google.android.material.chip.Chip android:id="@+id/filterUx" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UX" android:checkable="true"/>
+ </com.google.android.material.chip.ChipGroup>
  <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/favorites" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Тільки обране"/>
  <com.google.android.material.button.MaterialButton android:id="@+id/palette" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Колірні палітри"/>
  <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Статей не знайдено" android:visibility="gone"/>
- <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+ <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:layout_marginTop="12dp" android:id="@+id/refresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
   <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"/>
  </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

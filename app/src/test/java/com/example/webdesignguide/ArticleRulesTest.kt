@@ -9,4 +9,5 @@ class ArticleRulesTest {
     @Test fun favoritesOnly() = assertEquals(listOf(1), ArticleRules.filter(items,"",true).map { it.id })
     @Test fun combinedFilters() = assertEquals(0, ArticleRules.filter(items,"UX",true).size)
     @Test fun missingQuery() = assertEquals(0, ArticleRules.filter(items,"xyz",false).size)
+    @Test fun categoryFilter() = assertEquals(listOf(2), ArticleRules.filter(items,"",false,"UX").map { it.id })
 }

@@ -16,7 +16,13 @@ class DetailFragment : Fragment(R.layout.fragment_detail) {
         vm.articles.observe(viewLifecycleOwner) { items ->
             val a = items.find { it.id == id }
             view.findViewById<TextView>(R.id.title).text = a?.title ?: "Статтю не знайдено"
-            view.findViewById<TextView>(R.id.body).text = a?.body.orEmpty()
+            view.findViewById<TextView>(R.id.category).text = a?.category.orEmpty()
+            val text = android.text.SpannableString(a?.body.orEmpty())
+            val pattern = Regex("(?m)(?:\\A|(?<=\\n\\n))[^\\n]+")
+            pattern.findAll(text).forEach { match ->
+                text.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), match.range.first, match.range.last + 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            view.findViewById<TextView>(R.id.body).text = text
             button.text = if (a?.favorite == true) "Видалити з обраного" else "Додати до обраного"
             button.isEnabled = a != null && vm.loading.value != true
         }
